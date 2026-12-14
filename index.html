@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>72 AO Dining Portal</title><meta name="claude:search" content="A dining portal with restaurant cards, menus, posting requirements and a table request form, in navy and gold."><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet"><style>:root{--navy:#131830;--gold:#b8975a;--bg:#f6f3ec;--card:#fff;--ink:#171a26;--mut:#676b78;--line:#e4ded0;--warn:#8a5a00;--warnbg:#fbefd4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+header{background:var(--navy);color:#fff;padding:34px 20px 30px;text-align:center}
+.brand{letter-spacing:.34em;font-size:11px;color:var(--gold)}header h1{font-size:38px;margin:10px 0 6px}header p{margin:0;color:#c9ccda;font-size:14px}
+main{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;padding:0;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column}
+.card:hover,.card:focus-visible{border-color:var(--gold);box-shadow:0 8px 24px #13183018;outline:none}
+.ph{aspect-ratio:16/9;background:linear-gradient(135deg,#131830,#2a3157);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.ph b{font:600 34px "Cormorant Garamond",Georgia,serif;letter-spacing:.04em}.ph small{color:var(--gold);letter-spacing:.2em;font-size:10px;margin-top:6px}
+.cb{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}.cb h2{font-size:25px}.meta{color:var(--mut);font-size:13px}
+.flag{align-self:flex-start;background:var(--warnbg);color:var(--warn);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600}
+.go{margin-top:auto;color:var(--gold);font-weight:700;font-size:14px;padding-top:6px}
+.back{background:none;border:0;color:var(--navy);font:600 14px inherit;cursor:pointer;padding:0 0 14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;max-width:720px;margin:0 auto}
+.panel .pad{padding:22px}.panel h2{font-size:34px}section{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}section h3{font-size:22px;margin-bottom:8px}
+ul{margin:0;padding-left:20px}li{margin:4px 0}details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}summary{cursor:pointer;font-weight:600}details ul{list-style:none;padding:8px 0 0}
+.btn{display:block;width:100%;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:15px;font:700 16px inherit;cursor:pointer;margin-top:22px}
+a{color:#7a5f2a}.note{background:var(--warnbg);border-radius:10px;padding:14px;font-size:14px;margin:12px 0}
+form{display:grid;gap:12px}label{display:grid;gap:4px;font-weight:600;font-size:14px}
+input,select,textarea{font:inherit;padding:11px;border:1px solid var(--line);border-radius:8px;width:100%;background:#fff;color:var(--ink)}
+.two{display:grid;gap:12px;grid-template-columns:1fr 1fr}@media(max-width:520px){.two{grid-template-columns:1fr}header h1{font-size:31px}}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px}
+
+.cover{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--navy)}
+.show{position:relative}.show .cover{aspect-ratio:3/2}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:#131830b3;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.arrow.prev{left:10px}.arrow.next{right:10px}
+.dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.dot{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid #fff;background:#0006;cursor:pointer}.dot[aria-current=true]{background:var(--gold);border-color:var(--gold)}
+</style></head><body><header><div class="brand">SEVENTYTWO SPORTS GROUP</div><h1>72 AO Dining Portal</h1><p>Australian Open 2027 · Melbourne</p></header><main id="app"></main><script>function el(t,a,...k){const e=document.createElement(t);for(const[n,v]of Object.entries(a||{})){if(n.startsWith("on"))e.addEventListener(n.slice(2),v);else if(v!=null&&v!==false)e.setAttribute(n,v===true?"":v)}for(const c of k.flat())if(c!=null&&c!==false)e.append(c);return e}
+const list=i=>el("ul",{},i.map(x=>el("li",{},x)));
+const holder=r=>el("div",{class:"ph"},el("b",{},r.name),el("small",{},"PHOTOS COMING"));
+const src=(r,n)=>`img/${r.id}/${n}.jpg`;
+const cover=r=>r.photos?.length?el("img",{class:"cover",src:src(r,r.photos[0]),alt:r.name,loading:"lazy"}):holder(r);
+function slides(r){
+  const p=r.photos||[];if(p.length<2)return cover(r);
+  let i=0,x0=null;
+  const img=el("img",{class:"cover",src:src(r,p[0]),alt:`${r.name}, photo 1 of ${p.length}`});
+  const dots=p.map((n,j)=>el("button",{type:"button",class:"dot","aria-label":"Photo "+(j+1),onclick:()=>go(j)}));
+  function go(j){i=(j+p.length)%p.length;img.src=src(r,p[i]);img.alt=`${r.name}, photo ${i+1} of ${p.length}`;dots.forEach((d,k)=>d.setAttribute("aria-current",k===i))}
+  const arrow=(c,t,s,l)=>el("button",{type:"button",class:"arrow "+c,"aria-label":l,onclick:()=>go(i+s)},t);
+  const box=el("div",{class:"show"},img,arrow("prev","‹",-1,"Previous photo"),arrow("next","›",1,"Next photo"),el("div",{class:"dots"},dots));
+  box.addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});
+  box.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1))},{passive:true});
+  go(0);return box;
+}
+const flag=r=>r.status==="pending"?el("span",{class:"flag"},"Hidden from players until confirmed"):r.flag?el("span",{class:"flag"},r.flag):null;
+function portal(root,d){
+  const show=(...n)=>{root.replaceChildren(...n);scrollTo(0,0)};
+  function home(){
+    show(el("p",{},`Hi ${d.first}, these restaurants have offered to host you and your team. Choose one to see the menu, what you post in return and any conditions.`),
+      el("div",{class:"grid"},d.restaurants.map(r=>el("button",{class:"card",type:"button",onclick:()=>detail(r)},cover(r),
+        el("div",{class:"cb"},flag(r),el("h2",{},r.name),el("div",{class:"meta"},[r.kind,r.address].filter(Boolean).join(" · ")),el("div",{},r.offer),el("div",{class:"go"},"View and book →"))))))
+  }
+  function detail(r){
+    show(el("button",{class:"back",onclick:home},"← All restaurants"),
+      el("div",{class:"panel"},slides(r),el("div",{class:"pad"},flag(r),el("h2",{},r.name),
+        el("div",{class:"meta"},[r.kind,r.address].filter(Boolean).join(" · ")),el("p",{},r.offer),
+        r.site&&el("a",{href:r.site,target:"_blank",rel:"noopener"},"Restaurant website"),
+        el("section",{},el("h3",{},"What you post"),list(r.deliver.concat(d.common))),
+        el("section",{},el("h3",{},"Conditions"),list(r.terms)),
+        el("section",{},el("h3",{},"Menu"),r.menus.map(x=>el("details",{},el("summary",{},x.title),x.sections.map(s=>list(s.items)))),el("p",{class:"meta"},r.menu_note)),
+        el("button",{class:"btn",onclick:()=>book(r)},"Book now"))))
+  }
+  function book(r){
+    const f=(label,node)=>el("label",{},label,node);
+    const inp=(name,type,req,x={})=>el("input",{name,type,required:req,...x});
+    const range={min:"2027-01-01",max:"2027-01-31"};
+    const err=el("div",{class:"note",hidden:true});
+    const btn=el("button",{class:"btn",type:"submit"},"Send request to Tobey");
+    const form=el("form",{onsubmit:async e=>{e.preventDefault();
+        const v=Object.fromEntries(new FormData(e.target));
+        const lines=[["Player",d.name],["Restaurant",r.name],["Preferred",`${v.date} at ${v.time}`],["Backup",v.date2?`${v.date2} ${v.time2}`:"-"],["People",v.party],["Mobile",v.mobile],["Dietaries",v.diet||"-"],["Notes",v.notes||"-"]];
+        const text=lines.map(l=>l.join(": ")).join("\n");
+        if(!d.endpoint){show(el("div",{class:"panel"},el("div",{class:"pad"},el("h2",{},"Preview only: nothing was sent"),el("p",{},"Once email is connected, Tobey receives this:"),el("pre",{},`Subject: Table request: ${d.name} at ${r.name}\n\n${text}`),el("button",{class:"btn",onclick:home},"Back to restaurants"))));return}
+        btn.disabled=true;btn.textContent="Sending…";
+        try{const res=await fetch(d.endpoint,{method:"POST",body:new URLSearchParams({subject:`Table request: ${d.name} at ${r.name}`,message:text,player:d.name,restaurant:r.name,next_step:r.book_to})});if(!res.ok)throw 0;
+          show(el("div",{class:"panel"},el("div",{class:"pad"},el("h2",{},"Request sent to Tobey"),el("p",{},`Your table is not booked yet. Tobey will check availability with ${r.name} and get back to you.`),el("button",{class:"btn",onclick:home},"Back to restaurants"))))}
+        catch(x){btn.disabled=false;btn.textContent="Send request to Tobey";err.hidden=false;err.textContent="That did not send. Please try again, or message Tobey directly."}
+      }},
+      el("div",{class:"two"},f("Preferred date",inp("date","date",true,range)),f("Preferred time",inp("time","time",true))),
+      el("div",{class:"two"},f("Backup date (optional)",inp("date2","date",false,range)),f("Backup time (optional)",inp("time2","time",false))),
+      el("div",{class:"two"},f("Number of people",el("select",{name:"party"},Array.from({length:r.party},(_,i)=>el("option",{selected:i===1},String(i+1))))),f("Your mobile / WhatsApp",inp("mobile","tel",true))),
+      f("Dietary requirements (optional)",el("textarea",{name:"diet",rows:2})),f("Anything else (optional)",el("textarea",{name:"notes",rows:2})),err,btn);
+    show(el("button",{class:"back",onclick:()=>detail(r)},"← "+r.name),
+      el("div",{class:"panel"},el("div",{class:"pad"},el("h2",{},"Request a table at "+r.name),
+        el("div",{class:"note"},el("b",{},"This is not a confirmed booking. "),"This goes to Tobey as a message. He will check availability with the restaurant and come back to you. If they can do it, we'll book it in."),form)))
+  }
+  home();
+}
+
+(async()=>{const app=document.getElementById("app");try{const t=location.hash.slice(1);const k=Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+const h=[...new Uint8Array(await crypto.subtle.digest("SHA-256",k))].map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,20);
+const buf=new Uint8Array(await (await fetch("p/"+h+".bin",{cache:"no-store"})).arrayBuffer());
+const key=await crypto.subtle.importKey("raw",k,"AES-GCM",false,["decrypt"]);
+portal(app,JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},key,buf.slice(12)))));
+}catch(e){app.textContent="Please open the personal link Tobey sent you."}})();addEventListener("hashchange",()=>location.reload());</script></body></html>
