@@ -22,3 +22,5 @@ for rid,pages in cfg.get("scan",{}).items():
                 if u not in found: found.append(u)
     for i,u in enumerate(found[:10]): save(u,f"candidates/{rid}/{i+1}.jpg")
     print(rid,"candidates",found[:10])
+for rid,urls in cfg.get("candidates",{}).items():
+    for i,u in enumerate(urls): save(u,f"candidates/{rid}/{i}.jpg")
