@@ -33,7 +33,7 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);borde
 </style></head><body><header><div class="brand">SEVENTYTWO SPORTS GROUP</div><h1>72 AO Dining Portal</h1><p>Australian Open 2027 · Melbourne</p></header><main id="app"></main><script>function el(t,a,...k){const e=document.createElement(t);for(const[n,v]of Object.entries(a||{})){if(n.startsWith("on"))e.addEventListener(n.slice(2),v);else if(v!=null&&v!==false)e.setAttribute(n,v===true?"":v)}for(const c of k.flat())if(c!=null&&c!==false)e.append(c);return e}
 const list=i=>el("ul",{},i.map(x=>el("li",{},x)));
 const holder=r=>el("div",{class:"ph"},el("b",{},r.name),el("small",{},"PHOTOS COMING"));
-const src=(r,n)=>typeof n==="string"?n:`img/${r.id}/${n}.jpg`;
+const src=(r,n)=>typeof n==="string"?n:`img/${r.id}/${n}.jpg?v=2`;
 const cover=r=>r.photos?.length?el("img",{class:"cover",src:src(r,r.photos[0]),alt:r.name,loading:"lazy"}):holder(r);
 function slides(r){
   const p=r.photos||[];if(p.length<2)return cover(r);
