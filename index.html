@@ -34,7 +34,7 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);borde
 const list=i=>el("ul",{},i.map(x=>el("li",{},x)));
 const holder=r=>el("div",{class:"ph"},el("b",{},r.name),el("small",{},"PHOTOS COMING"));
 const src=(r,n)=>typeof n==="string"?n:`img/${r.id}/${n}.jpg?v=2`;
-const cover=r=>r.photos?.length?el("img",{class:"cover",src:src(r,r.photos[0]),alt:r.name,loading:"lazy"}):holder(r);
+const cover=r=>r.photos?.length?el("img",{class:"cover",src:src(r,r.photos[0]),alt:r.name}):holder(r);
 function slides(r){
   const p=r.photos||[];if(p.length<2)return cover(r);
   let i=0,x0=null;
