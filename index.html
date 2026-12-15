@@ -30,6 +30,7 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);borde
 .arrow.prev{left:10px}.arrow.next{right:10px}
 .dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px}
 .dot{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid #fff;background:#0006;cursor:pointer}.dot[aria-current=true]{background:var(--gold);border-color:var(--gold)}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-weight:600;margin:12px 0 0}
 </style></head><body><header><div class="brand">SEVENTYTWO SPORTS GROUP</div><h1>72 AO Dining Portal</h1><p>Australian Open 2027 · Melbourne</p></header><main id="app"></main><script>function el(t,a,...k){const e=document.createElement(t);for(const[n,v]of Object.entries(a||{})){if(n.startsWith("on"))e.addEventListener(n.slice(2),v);else if(v!=null&&v!==false)e.setAttribute(n,v===true?"":v)}for(const c of k.flat())if(c!=null&&c!==false)e.append(c);return e}
 const list=i=>el("ul",{},i.map(x=>el("li",{},x)));
 const holder=r=>el("div",{class:"ph"},el("b",{},r.name),el("small",{},"PHOTOS COMING"));
@@ -59,7 +60,7 @@ function portal(root,d){
     show(el("button",{class:"back",onclick:home},"← All restaurants"),
       el("div",{class:"panel"},slides(r),el("div",{class:"pad"},flag(r),el("h2",{},r.name),
         el("div",{class:"meta"},[r.kind,r.address].filter(Boolean).join(" · ")),el("p",{},r.offer),
-        r.site&&el("a",{href:r.site,target:"_blank",rel:"noopener"},"Restaurant website"),
+        el("p",{class:"links"},r.menu_url&&el("a",{href:r.menu_url,target:"_blank",rel:"noopener"},"View full menu ↗"),r.site&&el("a",{href:r.site,target:"_blank",rel:"noopener"},"Restaurant website ↗")),
         el("section",{},el("h3",{},"What you post"),list(r.deliver.concat(d.common))),
         el("section",{},el("h3",{},"Conditions"),list(r.terms)),
         el("section",{},el("h3",{},"Menu"),r.menus.map(x=>el("details",{},el("summary",{},x.title),x.sections.map(s=>list(s.items)))),el("p",{class:"meta"},r.menu_note)),
