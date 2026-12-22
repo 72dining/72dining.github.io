@@ -55,7 +55,7 @@ const flag=r=>r.status==="pending"?el("span",{class:"flag"},"Hidden from players
 function portal(root,d){
   const show=(...n)=>{root.replaceChildren(...n);scrollTo(0,0)};
   function home(){
-    show(el("p",{},`Hi ${d.first}, these restaurants have offered to host you and your team. Choose one to see the menu, what you post in return and any conditions.`),
+    show(el("p",{},`These restaurants have offered to host you and your team. Click to see menus and details.`),
       el("div",{class:"grid"},d.restaurants.map(r=>el("button",{class:"card",type:"button",onclick:()=>detail(r)},cover(r),
         el("div",{class:"cb"},flag(r),el("h2",{},r.name),el("div",{class:"meta"},[r.kind,r.address].filter(Boolean).join(" · ")),el("div",{},r.offer),el("div",{class:"go"},"View and book →"))))))
   }
